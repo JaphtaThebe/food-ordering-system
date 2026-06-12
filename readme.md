@@ -1,0 +1,51 @@
+## Part 4 : Project and investigation.
+
+### 1. What is Spring Boot?
+-Spring Boot is a Java framework used to create standalone applications, Rest APIs, Enterprise applications and microservice without writing a lot of configurations.
+
+### 2. What is Maven?
+-is a build automation and dependency management tool that manages dependencies, plugins, build process and packaging.
+
+### 3. What is the purpose of pom.xml file?
+-is the main configuration file in a Maven project that stores project information, dependencies, plugins, and build settings that Maven uses to manage the application.
+
+### 4. What is the purpose of application.properties file?
+-is used to configure a Spring Boot application and stores settings such as the server port, database connection details and other application properties.
+
+### 5. What does @SpringBootApplication do?
+-is an annotation that marks the main class of a Spring Boot application, it enables autoconfiguration, component scanning and allows the application to start correctly.
+
+### 6. Why do developers use dependency management tools such as Maven?
+-to save time by automatically downloading and updating required libraries and also ensuring that every developer on a project uses the same versions of dependencies.
+
+### 7. What is a REST API?
+-is a way for applications to communicate over HTTP and allows clients to send requests and receive responses in JSON format.
+
+### 8. What is JSON?
+-is a lightweight format used to exchange data between applications, it is easy for both humans and computers to read and write.
+
+### 9. What is Dependency Injection?
+-is a design principle where Spring creates and provides the objects that a class needs instead of the class creating them itself, this makes applications easier to maintain and test.
+
+## Part 5 : Package Structure
+
+### 1 - Controller
+-Contains classes that receive HTTP requests from users and return responses.
+
+### 2 - Service
+-Contains the business logic of the application and processes data before sending it to the controller or repository.
+
+### 3 - Repository
+-Contains interfaces that communicate with the database using Spring Data JPA.
+
+### 4 - Entity
+-Contains Java classes that represent database tables.
+
+### 5 - dto
+-Contains Data Transfer Objects used to transfer data between different layers of the application.
+
+### 6 - Config
+-Contains configuration classes and application settings.
+
+### 7 - Exception
+Contains custom exception classes and error handling logic.
