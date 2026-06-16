@@ -1,4 +1,10 @@
 package com.jumpstart.foodorderingsystem.service;
+import com.jumpstart.foodorderingsystem.dto.DataTransferObject;
 
-public class Service {
+import java.util.List;
+
+public interface Service {
+
+    List<DataTransferObject> getAllCategories();
+
 }
