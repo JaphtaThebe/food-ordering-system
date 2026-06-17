@@ -6,5 +6,7 @@ import java.util.List;
 public interface Service {
 
     List<DataTransferObject> getAllCategories();
+    DataTransferObject getCategoryById(Long id);
 
+    DataTransferObject addCategory(DataTransferObject dto);
 }
