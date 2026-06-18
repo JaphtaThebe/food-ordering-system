@@ -9,4 +9,5 @@ public interface Service {
     DataTransferObject getCategoryById(Long id);
 
     DataTransferObject addCategory(DataTransferObject dto);
+    DataTransferObject updateCategory(Long id, DataTransferObject dto);
 }
