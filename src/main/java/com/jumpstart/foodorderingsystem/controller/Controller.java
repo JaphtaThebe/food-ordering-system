@@ -6,6 +6,8 @@ import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 
 import java.util.List;
 //this class this responsible for handling HTTP requests related to categories.
@@ -39,7 +41,7 @@ public class Controller {
                 .status(HttpStatus.CREATED)
                 .body(category);
     }
-    @PutMapping("/api/category/{id}")
+    @PutMapping("/api/categories/{id}")
     public ResponseEntity<DataTransferObject> updateCategory(
             @PathVariable Long id,
             @RequestBody @Valid DataTransferObject dto) {
@@ -48,5 +50,12 @@ public class Controller {
                 categoryService.updateCategory(id, dto);
 
         return ResponseEntity.ok(updatedCategory);
+    }
+    @DeleteMapping("/api/categories/{id}")
+    public ResponseEntity<Void> deleteCategory(@PathVariable Long id) {
+
+        categoryService.deleteCategory(id);
+
+        return ResponseEntity.noContent().build();
     }
 }

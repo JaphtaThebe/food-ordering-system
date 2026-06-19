@@ -71,4 +71,14 @@ public class CategoryServiceImpl implements Service{
                 updatedCategory.getName()
         );
     }
+    @Override
+    public void deleteCategory(Long id) {
+
+        Category category = categoryRepository.findById(id)
+                .orElseThrow(() ->
+                        new CategoryNotFoundException("Category not found"));
+
+        categoryRepository.delete(category);
+
+    }
 }

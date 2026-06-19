@@ -10,4 +10,5 @@ public interface Service {
 
     DataTransferObject addCategory(DataTransferObject dto);
     DataTransferObject updateCategory(Long id, DataTransferObject dto);
+    void deleteCategory(Long id);
 }
