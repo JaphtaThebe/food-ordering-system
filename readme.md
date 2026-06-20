@@ -85,3 +85,20 @@ dto - Transfers data between layers
 config - Application configuration
 
 exception - Custom exceptions
+## API Response Format
+
+All API endpoints return a standard response format.
+
+Example:
+
+```json
+{
+  "statusCode": 200,
+  "message": "Category retrieved successfully",
+  "data": {
+    "id": 1,
+    "name": "Fast Food"
+  },
+  "timestamp": "2026-06-20T10:30:15"
+}
+```
