@@ -49,3 +49,39 @@
 
 ### 7 - Exception
 Contains custom exception classes and error handling logic.
+
+## Endpoints
+
+| Method | URL                  | Body |
+|------------|----------------------|----------------|
+| POST | /api/categories      | { "name": "Pizza" } |
+| GET | /api/categorieies    | - |
+| GET | /api/categories/{id} | - |
+| PUT | /api/categories/{id} | { "name": "Burger" } |
+| DELETE | /api/categories/{id} | - |
+
+## Technologies Used
+
+- Java 21
+- Spring Boot
+- Spring Data JPA
+- MySQL
+- Maven
+- Lombok
+- Postman
+
+## Project Structure
+
+controller - Handles HTTP requests
+
+service - Contains business logic
+
+repository - Communicates with the database
+
+entity - Represents database tables
+
+dto - Transfers data between layers
+
+config - Application configuration
+
+exception - Custom exceptions

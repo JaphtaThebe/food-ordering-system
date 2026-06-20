@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 //this class retrieves category data from repository and converts entities into DataAccessObject
 @org.springframework.stereotype.Service
+
 public class CategoryServiceImpl implements Service{
 
     private final CategoryRepository categoryRepository;
@@ -53,5 +54,31 @@ public class CategoryServiceImpl implements Service{
         response.setName(savedCategory.getName());
 
         return response;
+    }
+    @Override
+    public DataTransferObject updateCategory(Long id, DataTransferObject dto) {
+
+        Category category = categoryRepository.findById(id)
+                .orElseThrow(() ->
+                        new CategoryNotFoundException("Category not found"));
+
+        category.setName(dto.getName());
+
+        Category updatedCategory = categoryRepository.save(category);
+
+        return new DataTransferObject(
+                updatedCategory.getId(),
+                updatedCategory.getName()
+        );
+    }
+    @Override
+    public void deleteCategory(Long id) {
+
+        Category category = categoryRepository.findById(id)
+                .orElseThrow(() ->
+                        new CategoryNotFoundException("Category not found"));
+
+        categoryRepository.delete(category);
+
     }
 }
