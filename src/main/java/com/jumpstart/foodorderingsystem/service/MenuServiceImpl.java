@@ -77,8 +77,10 @@ public class MenuServiceImpl implements MenuService {
         dto.setPrice(menu.getPrice());
         dto.setImageUrl(menu.getImageUrl());
 
-        dto.setCategoryId(menu.getCategory().getId());
-        dto.setCategoryName(menu.getCategory().getName());
+        if(menu.getCategory() != null) {
+            dto.setCategoryId(menu.getCategory().getId());
+            dto.setCategoryName(menu.getCategory().getName());
+        }
 
         return dto;
     }
