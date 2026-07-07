@@ -52,13 +52,18 @@ Contains custom exception classes and error handling logic.
 
 ## Endpoints
 
-| Method | URL                  | Body |
-|------------|----------------------|----------------|
-| POST | /api/categories      | { "name": "Pizza" } |
-| GET | /api/categorieies    | - |
-| GET | /api/categories/{id} | - |
-| PUT | /api/categories/{id} | { "name": "Burger" } |
-| DELETE | /api/categories/{id} | - |
+| Method | Endpoint | Description |
+|---------|----------|-------------|
+| GET | /api/categories | Get all categories |
+| GET | /api/categories/{id} | Get category by ID |
+| POST | /api/categories | Create category |
+| PUT | /api/categories/{id} | Update category |
+| DELETE | /api/categories/{id} | Delete category |
+| GET | /api/menu | Get all menu items |
+| GET | /api/menu/{id} | Get menu item |
+| POST | /api/menu | Create menu item |
+| PUT | /api/menu/{id} | Update menu item |
+| DELETE | /api/menu/{id} | Delete menu item |
 
 ## Technologies Used
 
@@ -72,19 +77,14 @@ Contains custom exception classes and error handling logic.
 
 ## Project Structure
 
-controller - Handles HTTP requests
+-controller - Handles HTTP requests
+-service - Contains business logic
+-repository - Communicates with the database
+-entity - Represents database tables
+-dto - Transfers data between layers
+-config - Application configuration
+-exception - Custom exceptions
 
-service - Contains business logic
-
-repository - Communicates with the database
-
-entity - Represents database tables
-
-dto - Transfers data between layers
-
-config - Application configuration
-
-exception - Custom exceptions
 ## API Response Format
 
 All API endpoints return a standard response format.
