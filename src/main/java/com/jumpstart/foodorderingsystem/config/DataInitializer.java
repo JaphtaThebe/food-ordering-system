@@ -7,47 +7,86 @@ import com.jumpstart.foodorderingsystem.repository.MenuRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-
+import com.jumpstart.foodorderingsystem.entity.Role;
+import com.jumpstart.foodorderingsystem.repository.RoleRepository;
 import java.math.BigDecimal;
 
 //This class inserts sample data into the database when the application starts.
 //It only runs if the database is empty.
 @Configuration
 public class DataInitializer {
-
     @Bean
     CommandLineRunner loadData(
             CategoryRepository categoryRepository,
-            MenuRepository menuRepository) {
+            MenuRepository menuRepository,
+            RoleRepository roleRepository) {
 
         return args -> {
 
-            //If categories already exist, don't insert anything again.
-            if (categoryRepository.count() > 0) {
-                return;
+            /*
+             * ----------------------------------------------------
+             * STEP 1
+             * Insert roles only if they do not already exist.
+             * ----------------------------------------------------
+             */
+
+            if (roleRepository.findByName("ADMIN").isEmpty()) {
+
+                Role admin = new Role();
+                admin.setName("ADMIN");
+
+                roleRepository.save(admin);
             }
 
-            //Create Categories
-            Category burgers = categoryRepository.save(new Category(null, "Burgers"));
-            Category pizza = categoryRepository.save(new Category(null, "Pizza"));
-            Category drinks = categoryRepository.save(new Category(null, "Drinks"));
+            if (roleRepository.findByName("CUSTOMER").isEmpty()) {
 
-            //Create Menu Items
-            menuRepository.save(createMenu("Chicken Burger", "Crispy chicken", 55, burgers));
-            menuRepository.save(createMenu("Beef Burger", "Double beef", 70, burgers));
-            menuRepository.save(createMenu("Cheese Burger", "Cheddar cheese", 60, burgers));
-            menuRepository.save(createMenu("Bacon Burger", "Beef and bacon", 80, burgers));
+                Role customer = new Role();
+                customer.setName("CUSTOMER");
 
-            menuRepository.save(createMenu("Pepperoni Pizza", "Large pizza", 120, pizza));
-            menuRepository.save(createMenu("Hawaiian Pizza", "Ham and pineapple", 125, pizza));
-            menuRepository.save(createMenu("BBQ Pizza", "BBQ chicken", 130, pizza));
-            menuRepository.save(createMenu("Vegetarian Pizza", "Fresh vegetables", 115, pizza));
+                roleRepository.save(customer);
+            }
 
-            menuRepository.save(createMenu("Coke", "330ml", 20, drinks));
-            menuRepository.save(createMenu("Sprite", "330ml", 20, drinks));
-            menuRepository.save(createMenu("Fanta", "330ml", 20, drinks));
-            menuRepository.save(createMenu("Water", "Still water", 15, drinks));
+            /*
+             * ----------------------------------------------------
+             * STEP 2
+             * If categories already exist,
+             * don't insert sample categories again.
+             * ----------------------------------------------------
+             */
 
+            if (categoryRepository.count() == 0) {
+
+                Category burgers = categoryRepository.save(
+                        new Category(null, "Burgers"));
+
+                Category pizza = categoryRepository.save(
+                        new Category(null, "Pizza"));
+
+                Category drinks = categoryRepository.save(
+                        new Category(null, "Drinks"));
+
+                /*
+                 * ----------------------------------------------------
+                 * STEP 3
+                 * Insert sample menu items.
+                 * ----------------------------------------------------
+                 */
+
+                menuRepository.save(createMenu("Chicken Burger", "Crispy chicken", 55, burgers));
+                menuRepository.save(createMenu("Beef Burger", "Double beef", 70, burgers));
+                menuRepository.save(createMenu("Cheese Burger", "Cheddar cheese", 60, burgers));
+                menuRepository.save(createMenu("Bacon Burger", "Beef and bacon", 80, burgers));
+
+                menuRepository.save(createMenu("Pepperoni Pizza", "Large pizza", 120, pizza));
+                menuRepository.save(createMenu("Hawaiian Pizza", "Ham and pineapple", 125, pizza));
+                menuRepository.save(createMenu("BBQ Pizza", "BBQ chicken", 130, pizza));
+                menuRepository.save(createMenu("Vegetarian Pizza", "Fresh vegetables", 115, pizza));
+
+                menuRepository.save(createMenu("Coke", "330ml", 20, drinks));
+                menuRepository.save(createMenu("Sprite", "330ml", 20, drinks));
+                menuRepository.save(createMenu("Fanta", "330ml", 20, drinks));
+                menuRepository.save(createMenu("Water", "Still water", 15, drinks));
+            }
         };
     }
 

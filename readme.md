@@ -65,15 +65,7 @@ Contains custom exception classes and error handling logic.
 | PUT | /api/menu/{id} | Update menu item |
 | DELETE | /api/menu/{id} | Delete menu item |
 
-## Technologies Used
 
-- Java 21
-- Spring Boot
-- Spring Data JPA
-- MySQL
-- Maven
-- Lombok
-- Postman
 
 ## Project Structure
 
@@ -101,4 +93,184 @@ Example:
   },
   "timestamp": "2026-06-20T10:30:15"
 }
+```
+# Food Ordering System API
+
+A RESTful Food Ordering System built using Spring Boot, Spring Security, JWT Authentication, Spring Data JPA, Hibernate and MySQL.
+
+---
+
+# Technologies Used
+
+- Java 21
+- Spring Boot 3
+- Spring Security
+- JWT Authentication
+- Spring Data JPA
+- Hibernate
+- MySQL
+- Maven
+- Lombok
+- Postman
+
+---
+
+# Authentication Endpoints
+
+| Method | Endpoint | Access |
+|---------|----------|--------|
+| POST | /api/auth/register | Public |
+| POST | /api/auth/login | Public |
+
+---
+
+# Category Endpoints
+
+| Method | Endpoint | Access |
+|---------|----------|--------|
+| GET | /api/categories | Public |
+| GET | /api/categories/{id} | Public |
+| POST | /api/categories | ADMIN |
+| PUT | /api/categories/{id} | ADMIN |
+| DELETE | /api/categories/{id} | ADMIN |
+
+---
+
+# Menu Endpoints
+
+| Method | Endpoint | Access |
+|---------|----------|--------|
+| GET | /api/menu | Public |
+| GET | /api/menu/{id} | Public |
+| POST | /api/menu | ADMIN |
+| PUT | /api/menu/{id} | ADMIN |
+| DELETE | /api/menu/{id} | ADMIN |
+
+---
+
+# Security Rules
+
+## Public Endpoints
+
+- POST /api/auth/register
+- POST /api/auth/login
+- GET /api/categories/**
+- GET /api/menu/**
+- GET /api/reviews/**
+
+---
+
+## ADMIN Only
+
+- POST /api/categories/**
+- PUT /api/categories/**
+- DELETE /api/categories/**
+- POST /api/menu/**
+- PUT /api/menu/**
+- DELETE /api/menu/**
+
+---
+
+## Authenticated Users
+
+All remaining endpoints require authentication.
+
+---
+
+# Promoting a User to ADMIN
+
+Run the following SQL in MySQL Workbench after the user has registered.
+
+```sql
+INSERT INTO users_roles (user_id, role_id)
+VALUES (1, 1);
+```
+
+Where:
+
+- user_id = the user's ID
+- role_id = ADMIN role ID
+
+---
+
+# How to Authenticate in Postman
+
+1. Login using:
+
+```
+POST /api/auth/login
+```
+
+2. Copy the JWT token returned.
+
+3. Save it as a Postman Environment Variable named:
+
+```
+authToken
+```
+
+4. At Collection level select:
+
+```
+Authorization
+```
+
+Type:
+
+```
+Bearer Token
+```
+
+Token:
+
+```
+{{authToken}}
+```
+
+All secured requests will automatically use the token.
+
+---
+
+# Features
+
+- User Registration
+- User Login
+- BCrypt Password Encryption
+- JWT Authentication
+- Role Based Authorization
+- Category CRUD
+- Menu CRUD
+- Pagination
+- Sorting
+- Searching
+- Category Filtering
+- Global Exception Handling
+- Custom JSON Error Responses
+
+---
+
+# Running the Project
+
+Clone the repository.
+
+```
+git clone <repository-url>
+```
+
+Navigate into the project.
+
+```
+cd food-ordering-system
+```
+
+Run the application.
+
+```
+mvn spring-boot:run
+```
+
+The application starts on:
+
+```
+http://localhost:8085
 ```
